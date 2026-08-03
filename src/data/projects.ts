@@ -2,6 +2,38 @@ import { Project } from "@/lib/types";
 
 export const projects: Project[] = [
   {
+    id: "kotoba",
+    title: "Kotoba",
+    description:
+      "A Japanese-learning web app styled as a skeuomorphic desk scene, where you learn vocabulary through song lyrics — looking up words in a dictionary, taking quizzes, and earning points. Built with a static-HTML-first architecture bridged to a React shell.",
+    thumbnail: "/images/projects/kotoba.png",
+    tags: ["React", "TypeScript", "Vite", "IndexedDB"],
+    category: "web",
+    detail: {
+      longDescription: [
+        "Kotoba is a Japanese-learning web app built around a playful, skeuomorphic desk scene. Instead of a conventional dashboard, you interact with physical objects on a desk — a laptop, CDs, photocards, and a dictionary book — to move between learning tools.",
+        "The core loop is learning vocabulary through song lyrics: pick a track, read along with its Japanese lyrics, tap unfamiliar words to look them up in the built-in dictionary, then reinforce what you've learned through quizzes that earn you points.",
+        "Under the hood, Kotoba takes an unusual architectural stance. Rather than a component-driven React app, the UI is a set of hand-designed static HTML pages, each with inline CSS and JavaScript. React exists only as a thin shell that hosts the current page in an iframe and bridges its DOM events to the real backend services — a deliberate trade that keeps each page's visual design fully hand-authored while still wiring into typed domain logic.",
+      ],
+      highlights: [
+        "Skeuomorphic desk-metaphor UI — drag-and-drop CDs, a laptop popup, photocards, and a dictionary book",
+        "Learn vocabulary in context by tapping words directly in song lyrics",
+        "Built-in Japanese dictionary with instant word lookup",
+        "Quizzes and a points/rewards system to reinforce learning",
+        "Local-first data persistence with Dexie over IndexedDB — no backend server required",
+        "Unusual 'static-HTML-first with a thin React bridge' architecture",
+      ],
+      screenshots: [
+        { src: "/images/projects/kotoba/home.png", caption: "The desk scene — the app's home and main navigation." },
+        { src: "/images/projects/kotoba/lyric.png", caption: "Reading along with song lyrics; tap a word to look it up." },
+        { src: "/images/projects/kotoba/dictionary.png", caption: "The built-in dictionary book." },
+        { src: "/images/projects/kotoba/quiz.png", caption: "Quizzes reinforce vocabulary and earn points." },
+      ],
+      repo: "https://github.com/tior-msaki/Kotoba",
+      demoNote: "Runs locally with Vite — no live deploy yet.",
+    },
+  },
+  {
     id: "capyconnect",
     title: "CapyConnect",
     description:
@@ -65,7 +97,7 @@ export const projects: Project[] = [
     id: "portfolio",
     title: "Portfolio Website",
     description:
-      "A responsive personal portfolio built with Next.js, TypeScript, Tailwind CSS, and Framer Motion. Features static site generation, dark mode support, and animated UI components. Built with AI-assisted development using Claude Code.",
+      "A responsive personal portfolio built with Next.js, TypeScript, Tailwind CSS, and Framer Motion. Features static site generation, dark mode support, and animated UI components. You are looking at it right now!",
     thumbnail: "/images/projects/portfolio.png",
     tags: ["Next.js", "Tailwind CSS", "TypeScript"],
     category: "web",
