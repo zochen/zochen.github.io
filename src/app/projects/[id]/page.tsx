@@ -16,6 +16,32 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
 
   const detail = project.detail;
 
+  // Projects still being written up show a placeholder instead of the draft page.
+  if (detail.wip) {
+    return (
+      <main>
+        <FadeIn delay={0}>
+          <section className="pt-16 pb-8">
+            <Link
+              href="/#projects"
+              className="text-sm text-warm-400 hover:text-warm-600 dark:hover:text-warm-300 transition-colors mb-6 inline-block"
+            >
+              &larr; back to projects
+            </Link>
+
+            <h1 className="font-[family-name:var(--font-heading)] text-4xl font-semibold text-warm-700 dark:text-warm-200 mb-4">
+              {project.title}
+            </h1>
+
+            <p className="text-[1.05rem] leading-relaxed text-warm-500 dark:text-warm-400">
+              work in progress...
+            </p>
+          </section>
+        </FadeIn>
+      </main>
+    );
+  }
+
   return (
     <main>
       <FadeIn delay={0}>
@@ -72,7 +98,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-sm font-medium text-warm-700 dark:text-warm-200 hover:text-warm-900 dark:hover:text-warm-50 transition-colors"
               >
-                Live demo
+                {detail.demoLabel || "Live demo"}
                 <ArrowUpRight size={16} className="text-warm-400" />
               </a>
             )}

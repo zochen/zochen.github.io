@@ -2,6 +2,16 @@ import { Project } from "@/lib/types";
 
 export const projects: Project[] = [
   {
+    id: "capyconnect",
+    title: "CapyConnect",
+    description:
+      "A web extension that gives candidates and interviewers the tools they need to reduce bias and make interviews a more inclusive opportunity for everyone.",
+    thumbnail: "/images/projects/capyconnect.png",
+    tags: ["React", "Node.js", "MongoDB"],
+    category: "web",
+    link: "https://devpost.com/software/capyconnect-jt7wue",
+  },
+  {
     id: "kotoba",
     title: "Kotoba",
     description:
@@ -10,6 +20,7 @@ export const projects: Project[] = [
     tags: ["React", "TypeScript", "Vite", "IndexedDB"],
     category: "web",
     detail: {
+      wip: true,
       longDescription: [
         "Kotoba is a Japanese-learning web app built around a playful, skeuomorphic desk scene. Instead of a conventional dashboard, you interact with physical objects on a desk — a laptop, CDs, photocards, and a dictionary book — to move between learning tools.",
         "The core loop is learning vocabulary through song lyrics: pick a track, read along with its Japanese lyrics, tap unfamiliar words to look them up in the built-in dictionary, then reinforce what you've learned through quizzes that earn you points.",
@@ -34,14 +45,44 @@ export const projects: Project[] = [
     },
   },
   {
-    id: "capyconnect",
-    title: "CapyConnect",
+    id: "myos",
+    title: "Myos",
     description:
-      "A web extension that gives candidates and interviewers the tools they need to reduce bias and make interviews a more inclusive opportunity for everyone.",
-    thumbnail: "/images/projects/capyconnect.png",
-    tags: ["React", "Node.js", "MongoDB"],
+      "An app for dementia patient caregivers task, medical, and overall caretaking information and organization.",
+    thumbnail: "/images/projects/myos.jpg",
+    tags: [],
     category: "web",
-    link: "https://devpost.com/software/capyconnect-jt7wue",
+    detail: {
+      longDescription: [
+        "An app for dementia patient caregivers task, medical, and overall caretaking information and organization.",
+      ],
+      screenshots: [
+        { src: "/images/projects/myos/slides/slide-01.jpg", caption: "Slide 1" },
+        { src: "/images/projects/myos/slides/slide-02.jpg", caption: "Slide 2" },
+        { src: "/images/projects/myos/slides/slide-03.jpg", caption: "Slide 3" },
+        { src: "/images/projects/myos/slides/slide-04.jpg", caption: "Slide 4" },
+        { src: "/images/projects/myos/slides/slide-05.jpg", caption: "Slide 5" },
+        { src: "/images/projects/myos/slides/slide-06.jpg", caption: "Slide 6" },
+        { src: "/images/projects/myos/slides/slide-07.jpg", caption: "Slide 7" },
+        { src: "/images/projects/myos/slides/slide-08.jpg", caption: "Slide 8" },
+        { src: "/images/projects/myos/slides/slide-09.jpg", caption: "Slide 9" },
+        { src: "/images/projects/myos/slides/slide-10.jpg", caption: "Slide 10" },
+        { src: "/images/projects/myos/slides/slide-11.jpg", caption: "Slide 11" },
+        { src: "/images/projects/myos/slides/slide-12.jpg", caption: "Slide 12" },
+        { src: "/images/projects/myos/slides/slide-13.jpg", caption: "Slide 13" },
+        { src: "/images/projects/myos/slides/slide-14.jpg", caption: "Slide 14" },
+        { src: "/images/projects/myos/slides/slide-15.jpg", caption: "Slide 15" },
+        { src: "/images/projects/myos/slides/slide-16.jpg", caption: "Slide 16" },
+        { src: "/images/projects/myos/slides/slide-17.jpg", caption: "Slide 17" },
+        { src: "/images/projects/myos/slides/slide-18.jpg", caption: "Slide 18" },
+        { src: "/images/projects/myos/slides/slide-19.jpg", caption: "Slide 19" },
+        { src: "/images/projects/myos/slides/slide-20.jpg", caption: "Slide 20" },
+        { src: "/images/projects/myos/slides/slide-21.jpg", caption: "Slide 21" },
+        { src: "/images/projects/myos/slides/slide-22.jpg", caption: "Slide 22" },
+      ],
+      demo: "https://www.figma.com/design/fVImMbVrlgXY8aU5e11Ery/Myos-Wireframes?node-id=1421-2813&t=BEdAP9NcRBXUP0yX-1",
+      demoLabel: "View the Figma file",
+    },
   },
   {
     id: "gilgamesh",

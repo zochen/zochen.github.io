@@ -6,7 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 function ProjectCardContent({ project }: { project: Project }) {
   // These thumbnails are wide images — fit them to the box width instead of
   // cropping them like the (roughly square) game art thumbnails.
-  const fitByWidthIds = ["kotoba", "capyconnect"];
+  const fitByWidthIds = ["kotoba", "capyconnect", "myos"];
   const fitByWidth = fitByWidthIds.includes(project.id);
   return (
     <>

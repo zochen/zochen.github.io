@@ -1,12 +1,36 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { GalleryImage } from "@/data/gallery";
 
 export default function AlbumGallery({ images }: { images: GalleryImage[] }) {
   const [selected, setSelected] = useState<number | null>(null);
+
+  // Step through the album in the lightbox, wrapping at either end.
+  const step = useCallback(
+    (delta: number) =>
+      setSelected((current) =>
+        current === null ? current : (current + delta + images.length) % images.length
+      ),
+    [images.length]
+  );
+
+  // Arrow keys move between images; Escape closes the lightbox.
+  useEffect(() => {
+    if (selected === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") step(1);
+      else if (e.key === "ArrowLeft") step(-1);
+      else if (e.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selected, step]);
+
+  const arrowClasses =
+    "absolute top-1/2 -translate-y-1/2 z-10 text-white/70 hover:text-white transition-colors p-2";
 
   return (
     <>
@@ -22,6 +46,8 @@ export default function AlbumGallery({ images }: { images: GalleryImage[] }) {
             <img
               src={image.src}
               alt={image.alt}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover"
             />
             {image.caption && (
@@ -52,6 +78,31 @@ export default function AlbumGallery({ images }: { images: GalleryImage[] }) {
             >
               <X size={28} />
             </button>
+
+            {images.length > 1 && (
+              <>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    step(-1);
+                  }}
+                  className={`${arrowClasses} left-2 md:left-6`}
+                  aria-label="Previous image"
+                >
+                  <ChevronLeft size={40} />
+                </button>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    step(1);
+                  }}
+                  className={`${arrowClasses} right-2 md:right-6`}
+                  aria-label="Next image"
+                >
+                  <ChevronRight size={40} />
+                </button>
+              </>
+            )}
 
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}

@@ -11,11 +11,13 @@ export interface ProjectScreenshot {
 // Add this to a project in src/data/projects.ts to turn its card into an internal
 // link to a full write-up instead of an external link.
 export interface ProjectDetail {
+  wip?: boolean; // If true, the detail page shows a "work in progress" placeholder
   longDescription: string[]; // One string per paragraph
   highlights?: string[]; // Bullet points — notable features or decisions
   screenshots?: ProjectScreenshot[];
   repo?: string; // Source code URL
   demo?: string; // Live demo URL, if one exists
+  demoLabel?: string; // Link text for `demo`, e.g. "View prototype" (default: "Live demo")
   demoNote?: string; // Shown when there's no live demo, e.g. "Runs locally only"
 }
 
