@@ -121,6 +121,6 @@ export const projects: Project[] = [
     thumbnail: "/images/projects/petrdex.png",
     tags: ["HTML", "JavaScript", "CSS"],
     category: "web",
-    link: "https://nyolou.github.io/Petrdex/",
+    link: "https://jasminelilou.github.io/Petrdex/",
   },
 ];
