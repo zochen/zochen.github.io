@@ -1,4 +1,4 @@
-import { Download } from "lucide-react";
+import { Eye } from "lucide-react";
 
 const timelineItems = [
   {
@@ -28,8 +28,8 @@ export default function Resume() {
           rel="noopener noreferrer"
           className="flex items-center gap-2 text-sm px-3 py-1.5 rounded-none border border-warm-300 dark:border-warm-600 text-warm-600 dark:text-warm-300 hover:text-warm-700 dark:hover:text-warm-100 transition-colors"
         >
-          <Download size={16} />
-          Download PDF
+          <Eye size={16} />
+          View
         </a>
       </div>
 
